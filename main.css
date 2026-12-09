@@ -1,0 +1,770 @@
+
+/* =========================================
+   LMS WEBSITE - MAIN CSS
+   HTML + CSS ONLY
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --yellow: #ffdf59;
+    --yellow-hover: #f5d044;
+    --sidebar: #929292;
+    --panel: #ededed;
+    --text-gray: #777777;
+    --white: #ffffff;
+    --black: #000000;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: white;
+    color: #333;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 43px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-box {
+    flex: 1;
+    width: 100%;
+    min-height: 480px;
+    padding: 35px;
+    background: var(--panel);
+    border-radius: 25px;
+    overflow: auto;
+}
+
+/* =========================================
+   SIDEBAR - DEFAULT COLLAPSED
+========================================= */
+
+.sidebar {
+    width: 75px;
+    min-height: 100vh;
+    background: var(--sidebar);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: width 0.35s ease;
+    position: relative;
+    z-index: 2;
+}
+
+/* EXPAND SIDEBAR WHEN CHECKBOX IS CHECKED */
+
+.sidebar:has(.sidebar-toggle:checked) {
+    width: 147px;
+}
+
+/* =========================================
+   LOGO AND BRAND
+========================================= */
+
+.sidebar-brand {
+    width: 100%;
+    min-height: 70px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.sidebar-brand:hover .logo {
+    transform: scale(1.08);
+}
+
+.sidebar-brand span {
+    display: none;
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* BRAND WHEN SIDEBAR IS EXPANDED */
+
+.sidebar:has(.sidebar-toggle:checked) .sidebar-brand {
+    justify-content: flex-start;
+    padding: 8px 12px;
+}
+
+.sidebar:has(.sidebar-toggle:checked) .logo {
+    width: 70px;
+    height: 70px;
+}
+
+.sidebar:has(.sidebar-toggle:checked) .sidebar-brand span {
+    display: block;
+}
+
+/* =========================================
+   CSS-ONLY SIDEBAR TOGGLE
+========================================= */
+
+/* HIDDEN FUNCTIONAL CHECKBOX */
+
+.sidebar-toggle {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+/* YELLOW MENU BAR */
+
+.menu-toggle-button {
+    width: 100%;
+    height: 47px;
+    margin-top: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* THREE BLACK/WHITE LINES */
+
+.menu-toggle-button span {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: transform 0.3s ease,
+                opacity 0.2s ease,
+                background 0.3s ease;
+}
+
+/* EXPANDED MENU BAR */
+
+.sidebar:has(.sidebar-toggle:checked) .menu-toggle-button {
+    background: var(--yellow);
+}
+
+.sidebar:has(.sidebar-toggle:checked) .menu-toggle-button span {
+    background: black;
+}
+
+/* HAMBURGER TO X ANIMATION */
+
+.sidebar:has(.sidebar-toggle:checked) .menu-toggle-button span:first-child {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.sidebar:has(.sidebar-toggle:checked) .menu-toggle-button span:nth-child(2) {
+    opacity: 0;
+}
+
+.sidebar:has(.sidebar-toggle:checked) .menu-toggle-button span:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.sidebar-toggle:focus-visible + .menu-toggle-button {
+    outline: 2px solid white;
+    outline-offset: -3px;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navigation {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+/* SHOW LINKS WHEN EXPANDED */
+
+.sidebar-toggle:checked ~ .navigation {
+    display: flex;
+    opacity: 1;
+}
+
+.nav-link {
+    width: 100%;
+    min-height: 47px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: background 0.25s ease,
+                padding-left 0.25s ease;
+}
+
+.nav-link img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: brightness(0) invert(1);
+}
+
+.nav-link span {
+    color: white;
+}
+
+/* ACTIVE LINK */
+
+.nav-link.active {
+    background: var(--yellow);
+    border-radius: 25px 0 0 25px;
+}
+
+.nav-link.active span {
+    color: black;
+}
+
+.nav-link.active img {
+    filter: brightness(0);
+}
+
+/* HOVER */
+
+.nav-link:hover {
+    background: #aaaaaa;
+    padding-left: 20px;
+}
+
+.nav-link.active:hover {
+    background: var(--yellow-hover);
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.sidebar-bottom {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.sidebar-bottom a {
+    width: 34px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: background 0.25s ease,
+                transform 0.25s ease;
+}
+
+.sidebar-bottom img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.sidebar-bottom a:hover {
+    background: #aaaaaa;
+    transform: translateY(-3px);
+}
+
+/* BOTTOM NAVIGATION WHEN EXPANDED */
+
+.sidebar:has(.sidebar-toggle:checked) .sidebar-bottom {
+    flex-direction: row;
+    gap: 10px;
+}
+
+/* ACTIVE PROFILE LINK */
+
+.sidebar-bottom a.active {
+    background: var(--yellow);
+}
+
+.sidebar-bottom a.active img {
+    filter: brightness(0);
+}
+
+/* PROFILE PHOTO SHOULD NOT BE FILTERED */
+
+.sidebar-bottom .sidebar-profile-picture {
+    width: 28px;
+    height: 28px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    flex-shrink: 0;
+    filter: none;
+}
+
+.sidebar-bottom a.active .sidebar-profile-picture {
+    filter: none;
+}
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+.page-label {
+    color: #888888;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.page-title {
+    color: var(--sidebar);
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   HOMEPAGE - ABOUT US
+========================================= */
+
+.home-panel {
+    display: flex;
+    align-items: flex-start;
+}
+
+.about-section {
+    max-width: 100%;
+}
+
+.about-section p:not(.page-label) {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* =========================================
+   NOTICE PAGE
+========================================= */
+
+.notice-card {
+    width: 100%;
+    background: black;
+    color: white;
+    border-radius: 24px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+}
+
+.notice-card h3 {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.notice-card p {
+    color: white;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   COURSE PAGE
+========================================= */
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 45px;
+}
+
+.course-card {
+    min-height: 150px;
+    padding: 18px 22px;
+    background: black;
+    color: white;
+    border-radius: 24px;
+}
+
+.course-card h3 {
+    display: flex;
+    align-items: center;
+    font-size: 25px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.course-card img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    margin-right: 10px;
+}
+
+.course-card p {
+    color: white;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   TO-DO PAGE
+========================================= */
+
+.todo-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.todo-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.todo-section h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: black;
+    font-size: 29px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.todo-icon {
+    font-size: 38px;
+    line-height: 1;
+}
+
+.todo-card {
+    width: 265px;
+    max-width: 100%;
+    min-height: 95px;
+    padding: 15px 25px;
+    background: black;
+    color: white;
+    border-radius: 24px;
+}
+
+.todo-card h3 {
+    color: white;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.todo-card p {
+    color: white;
+    font-size: 14px;
+}
+
+/* =========================================
+   ARCHIVED PAGE
+========================================= */
+
+.archived-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 45px;
+}
+
+.archived-card {
+    min-height: 150px;
+    padding: 18px 22px;
+    background: var(--sidebar);
+    color: white;
+    border-radius: 24px;
+}
+
+.archived-card h3 {
+    display: flex;
+    align-items: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.archived-card img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    margin-right: 10px;
+}
+
+.archived-card p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   CALENDAR PAGE
+========================================= */
+
+.calendar-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-heading h2 {
+    color: var(--text-gray);
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.calendar-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-top: 1px solid #c5c5c5;
+    border-left: 1px solid #c5c5c5;
+}
+
+.calendar-day {
+    min-height: 85px;
+    padding: 8px;
+    background: transparent;
+    border-right: 1px solid #c5c5c5;
+    border-bottom: 1px solid #c5c5c5;
+    font-size: 13px;
+}
+
+.calendar-day.heading {
+    min-height: auto;
+    background: #dedede;
+    font-weight: bold;
+}
+
+.event-dot {
+    display: block;
+    width: 10px;
+    height: 10px;
+    margin-top: 8px;
+    background: #d1a0b6;
+    border-radius: 50%;
+}
+
+/* =========================================
+   PROFILE PAGE
+========================================= */
+
+.profile-page {
+    padding: 25px;
+    color: black;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 60px;
+}
+
+.profile-picture {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    flex-shrink: 0;
+}
+
+.profile-header h2 {
+    font-size: 26px;
+    font-weight: normal;
+    color: black;
+}
+
+.profile-header p {
+    font-size: 18px;
+    color: black;
+    margin-top: 8px;
+}
+
+.settings-section {
+    margin: 25px 15px;
+}
+
+.settings-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.settings-section h3 img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    filter: brightness(0);
+}
+
+.setting-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 30px;
+    color: black;
+    font-size: 17px;
+}
+
+/* CSS-ONLY SWITCHES */
+
+.setting-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 53px;
+    height: 27px;
+    background: var(--yellow);
+    border-radius: 20px;
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.setting-checkbox::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 19px;
+    height: 19px;
+    background: black;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.setting-checkbox:checked {
+    background: black;
+}
+
+.setting-checkbox:checked::before {
+    left: 30px;
+    background: white;
+}
+
+/* SIGN OUT */
+
+.sign-out {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 55px 15px 10px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+}
+
+.sign-out img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    filter: brightness(0);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+
+    .main-content {
+        padding: 15px 10px;
+    }
+
+    .content-box {
+        padding: 20px;
+    }
+
+    .course-grid,
+    .archived-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .todo-section h2 {
+        font-size: 23px;
+    }
+
+    .calendar-day {
+        min-height: 48px;
+        padding: 4px;
+    }
+
+    .page-title {
+        font-size: 25px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sidebar,
+    .sidebar *,
+    .nav-link,
+    .sidebar-bottom a {
+        transition: none !important;
+        animation: none !important;
+    }
+}
